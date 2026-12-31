@@ -1,0 +1,21 @@
+{
+  "name": "@yo4e/matcha-minigame",
+  "version": "1.0.0",
+  "description": "A quiet, embeddable Japanese matcha whisking game for the browser.",
+  "license": "MIT",
+  "author": "yo4e",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./dist/matcha.js", "./game": "./src/game.js" },
+  "files": ["index.html", "dist/matcha.js", "src/game.js", "examples/iframe.html", "examples/module.html", "THIRD_PARTY.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "npm run build && node test/browser.mjs",
+    "package": "npm run build && python3 package_release.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1"
+  }
+}
