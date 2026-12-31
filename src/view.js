@@ -1,6 +1,6 @@
 export const words = {
   ja: {
-    name:"茶の間", title:"抹茶を点てる", lang:"English", exit:"退出", help:"遊び方と薄茶の手引き", play:"遊び方", brew:"点て方", guest:"いただき方",
+    name:"茶の湯", subtitle:"CHA NO YU", title:"抹茶を点てる", lang:"English", exit:"退出", help:"遊び方と薄茶の手引き", play:"遊び方", brew:"点て方", guest:"いただき方",
     rotate:"スマホを横にすると、手元が見やすくなります", next:"家で薄茶を点ててみる", close:"閉じる",
     soundOn:"音を消す", soundOff:"音を出す", tea:"茶筅を押して動かす", retry:"もう一服", pts:"点",
     compliment:"結構なお手前で", detail:"採点の内訳", step:"手順", wait:"茶碗の中を押して、ゆっくり円を",
@@ -14,10 +14,10 @@ export const words = {
       "合図が変わったら、手首で前後に小さく往復。大振りや急ぎすぎは大きな泡のもとです。",
       "表面をそっと整え、「の」の字を描いて中央で離します。中央から短く上に払っても仕上がります。"
     ],
-    note:"裏千家の薄茶を参考に手順を簡略化した、独立・非公認のゲームです。点数は実際の茶道の技量を示すものではありません。"
+    note:"「茶の湯」は裏千家の薄茶を参考に手順を簡略化した、独立・非公認のゲームです。点数は実際の茶道の技量を示すものではありません。"
   },
   en: {
-    name:"Chanoma", title:"Whisk matcha", lang:"日本語", exit:"Exit", help:"Game and tea guide", play:"How to play", brew:"Make tea", guest:"As a guest",
+    name:"Chanoyu", subtitle:"茶 の 湯", title:"Whisk matcha", lang:"日本語", exit:"Exit", help:"Game and tea guide", play:"How to play", brew:"Make tea", guest:"As a guest",
     rotate:"Turn your phone sideways for a wider view", next:"Try making matcha at home", close:"Close",
     soundOn:"Mute sound", soundOff:"Turn sound on", tea:"Drag the bamboo whisk", retry:"Another bowl", pts:"/ 100",
     compliment:"Thank you for the tea", detail:"Score details", step:"Step", wait:"Drag in a slow circle to begin",
@@ -31,7 +31,7 @@ export const words = {
       "Follow the cue. Whisk back and forth in short vertical strokes. Wide or frantic movements make large bubbles.",
       "Smooth the surface. Draw a gentle loop and release in the center, or make a short upward swipe from the center."
     ],
-    note:"This independent game simplifies Urasenke-style thin tea (usucha). No tea school endorses it. Scores apply only to the game."
+    note:"Chanoyu is an independent game that simplifies Urasenke-style thin tea (usucha). No tea school endorses it. Scores apply only to the game."
   }
 };
 
@@ -61,7 +61,7 @@ export const layout = `<section class="room" data-screen="home">
   </header>
   <div class="intro panel">
     <div class="brand"><h1 data-word="name"></h1>${mark}</div>
-    <span class="subtitle"><i></i><span>CHA NO MA</span><i></i></span>
+    <span class="subtitle"><i></i>${text("subtitle")}<i></i></span>
     <button class="primary start">${text("title")}${arrow}</button>
   </div>
   <p class="rotate-hint">${icon('<rect x="3" y="9" width="17" height="11" rx="2"/><path d="M16.5 13v3M6 5q8-5 15 1m0-4v4h-4"/>')}${text("rotate")}</p>

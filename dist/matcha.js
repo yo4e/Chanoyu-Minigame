@@ -141,7 +141,8 @@ var style_default = ':host { display:block; width:100%; height:100%; container:m
 // src/view.js
 var words = {
   ja: {
-    name: "茶の間",
+    name: "茶の湯",
+    subtitle: "CHA NO YU",
     title: "抹茶を点てる",
     lang: "English",
     exit: "退出",
@@ -180,10 +181,11 @@ var words = {
       "合図が変わったら、手首で前後に小さく往復。大振りや急ぎすぎは大きな泡のもとです。",
       "表面をそっと整え、「の」の字を描いて中央で離します。中央から短く上に払っても仕上がります。"
     ],
-    note: "裏千家の薄茶を参考に手順を簡略化した、独立・非公認のゲームです。点数は実際の茶道の技量を示すものではありません。"
+    note: "「茶の湯」は裏千家の薄茶を参考に手順を簡略化した、独立・非公認のゲームです。点数は実際の茶道の技量を示すものではありません。"
   },
   en: {
-    name: "Chanoma",
+    name: "Chanoyu",
+    subtitle: "茶 の 湯",
     title: "Whisk matcha",
     lang: "日本語",
     exit: "Exit",
@@ -222,7 +224,7 @@ var words = {
       "Follow the cue. Whisk back and forth in short vertical strokes. Wide or frantic movements make large bubbles.",
       "Smooth the surface. Draw a gentle loop and release in the center, or make a short upward swipe from the center."
     ],
-    note: "This independent game simplifies Urasenke-style thin tea (usucha). No tea school endorses it. Scores apply only to the game."
+    note: "Chanoyu is an independent game that simplifies Urasenke-style thin tea (usucha). No tea school endorses it. Scores apply only to the game."
   }
 };
 var icon = (body) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + "</svg>";
@@ -250,7 +252,7 @@ var layout = `<section class="room" data-screen="home">
   </header>
   <div class="intro panel">
     <div class="brand"><h1 data-word="name"></h1>${mark}</div>
-    <span class="subtitle"><i></i><span>CHA NO MA</span><i></i></span>
+    <span class="subtitle"><i></i>${text("subtitle")}<i></i></span>
     <button class="primary start">${text("title")}${arrow}</button>
   </div>
   <p class="rotate-hint">${icon('<rect x="3" y="9" width="17" height="11" rx="2"/><path d="M16.5 13v3M6 5q8-5 15 1m0-4v4h-4"/>')}${text("rotate")}</p>
@@ -1188,7 +1190,6 @@ function mount(container, { language = "ja", sound = true, onResult, onExit, onL
     root.querySelectorAll("[data-word]").forEach((el) => {
       el.textContent = w[el.dataset.word];
     });
-    $(".subtitle span").textContent = lang === "ja" ? "CHA NO MA" : "茶 の 間";
     $(".language").lang = lang === "ja" ? "en" : "ja";
     for (const [selector, label] of [[".close", w.close], [".help", w.help], [".pad", w.tea]]) {
       $(selector).setAttribute("aria-label", label);

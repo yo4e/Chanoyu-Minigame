@@ -32,7 +32,8 @@ def write_zip(destination, names, contents):
 
 def main():
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
-    title = package["name"].split("/")[-1].title()
+    # Public download names follow the project. The npm import stays stable.
+    title = package["repository"].rsplit("/", 1)[-1]
     game = title.split("-")[0]
     version = package["version"]
 

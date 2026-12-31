@@ -41,11 +41,22 @@ async function inView(page, selector) {
     `${selector} clipped at ${width} × ${height}: ${JSON.stringify(b)}`);
 }
 
+async function checkTitle(page, lang) {
+  const en = lang === "en", name = en ? "Chanoyu" : "茶の湯";
+  assert.equal(await page.locator(".room").getAttribute("lang"), lang);
+  assert.equal(await page.locator(".brand h1").textContent(), name);
+  assert.equal(await page.locator(".subtitle span").textContent(), en ? "茶 の 湯" : "CHA NO YU");
+  assert.equal(await page.title(), en ? "Chanoyu · Whisk matcha" : "茶の湯 ｜ 抹茶を点てる");
+  assert.equal(await page.locator('meta[name="application-name"]').getAttribute("content"), name);
+  assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), "茶の湯 · Chanoyu");
+}
+
 async function checkHelp(page, press, photo, playing) {
   const lang = await page.locator(".room").getAttribute("lang");
   await press(".help");
   const dialog = page.locator("dialog[open]");
   await dialog.locator(".instructions").waitFor();
+  assert.ok((await dialog.locator(".note").textContent()).includes(lang === "en" ? "Chanoyu" : "茶の湯"));
   const clock = () => page.locator(".time").textContent();
   const paused = playing && await clock();
   const reader = dialog.locator(".reader");
@@ -132,29 +143,28 @@ async function run(touch) {
   const press = sel => touch ? loc(sel).tap() : loc(sel).click();
   const photo = name => page.screenshot({ type:"jpeg", quality:91,
     path: `artifacts/${site ? "Published" : "Matcha"}-${label}-${name}.jpg` });
-  const language = () => loc(".room").getAttribute("lang");
-  assert.equal(await language(), touch ? "en" : "ja");
+  await checkTitle(page, touch ? "en" : "ja");
   if (touch) {
     await inView(page, ".rotate-hint");
     const hint = await loc(".rotate-hint").innerText();
     assert.match(hint, /[a-z]/i);
     await photo("Portrait-en");
     await press(".language");
-    assert.equal(await language(), "ja");
+    await checkTitle(page, "ja");
     await inView(page, ".rotate-hint");
     assert.match(await loc(".rotate-hint").innerText(), /[ぁ-ん一-龠]/u);
     await photo("Portrait-ja");
     await page.setViewportSize({ width: 844, height: 390 });
     await loc(".rotate-hint").waitFor({ state: "hidden" });
-    assert.equal(await language(), "ja");
+    await checkTitle(page, "ja");
     await checkHelp(page, press, photo, false);
     await press(".language");
   } else {
     await press(".language");
-    assert.equal(await language(), "en");
+    await checkTitle(page, "en");
     await press(".language");
   }
-  assert.equal(await language(), touch ? "en" : "ja");
+  await checkTitle(page, touch ? "en" : "ja");
   await photo("Home");
   await press(".sound");
   assert.equal(await loc(".sound").getAttribute("aria-pressed"), "false");
@@ -312,7 +322,10 @@ async function embeds() {
     });
   }
   await visit(page, examples + "examples/iframe.html");
+  assert.equal(await page.title(), "Chanoyu · iframe");
+  assert.equal(await page.locator("iframe").getAttribute("title"), "Chanoyu · Whisk matcha");
   const frame = page.frameLocator("iframe");
+  assert.equal(await frame.locator(".brand h1").textContent(), "Chanoyu");
   await frame.locator(".start").click();
   assert.equal(await frame.locator(".phase").innerText(), "Blend");
   await frame.locator(".help").click();
@@ -320,6 +333,8 @@ async function embeds() {
   await frame.locator(".chapter:visible").waitFor();
   await frame.locator(".close").click();
   await visit(page, examples + "examples/module.html");
+  assert.equal(await page.title(), "Chanoyu · ES module");
+  assert.equal(await page.locator(".brand h1").textContent(), "Chanoyu");
   await page.locator(".help").click();
   await page.locator('button[data-page="guest"]').click();
   await page.locator('.chapter a[href*="nomu.html"]').first().waitFor();

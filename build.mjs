@@ -1,3 +1,4 @@
+import { words } from "./src/view.js";
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
@@ -19,7 +20,9 @@ ${license}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#211f14">
-<title>茶の間 ｜ 抹茶を点てる</title>
+<meta name="application-name" content="${words.ja.name}">
+<meta property="og:title" content="${words.ja.name} · ${words.en.name}">
+<title>${words.ja.name} ｜ ${words.ja.title}</title>
 <style>html,body,main{margin:0;width:100%;height:100%;background:#211f14}main{height:100dvh}</style>
 </head>
 <body><main></main><script>

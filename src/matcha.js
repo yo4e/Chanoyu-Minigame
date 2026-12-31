@@ -107,7 +107,6 @@ export function mount(container, { language = "ja", sound = true, onResult, onEx
     if (!["ja","en"].includes(lang)) throw new RangeError("Use ja or en");
     w = words[language = room.lang = lang];
     root.querySelectorAll("[data-word]").forEach(el => { el.textContent = w[el.dataset.word]; });
-    $(".subtitle span").textContent = lang === "ja" ? "CHA NO MA" : "茶 の 間";
     $(".language").lang = lang === "ja" ? "en" : "ja";
     for (const [selector, label] of [[".close",w.close],[".help",w.help],[".pad",w.tea]]) {
       $(selector).setAttribute("aria-label",label);

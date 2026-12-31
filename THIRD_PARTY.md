@@ -2,7 +2,7 @@
 
 ## Distributed game
 
-The [MIT license](LICENSE) applies to the code, text, interface graphics, procedural bamboo whisk, tea and foam rendering, synthesized sound effects and documentation created for Chanoma. The tea-room and bowl backdrop in `assets/teahouse.jpg` was generated for this project with OpenAI image generation. The project's rights in the backdrop are included under MIT to the extent applicable. The same artwork is embedded in the HTML and JavaScript builds.
+The [MIT license](LICENSE) applies to the code, text, interface graphics, procedural bamboo whisk, tea and foam rendering, synthesized sound effects and documentation created for Chanoyu. The tea-room and bowl backdrop in `assets/teahouse.jpg` was generated for this project with OpenAI image generation. The project's rights in the backdrop are included under MIT to the extent applicable. The same artwork is embedded in the HTML and JavaScript builds.
 
 The game uses fonts already present on the player's device. It includes no third-party font files, music, sound recordings, training manuals, reference-board images or school emblems. It has no runtime package dependencies. No trademark rights or institutional endorsements are implied.
 
@@ -16,7 +16,7 @@ The game uses fonts already present on the player's device. It includes no third
 - [Hiroshima Senchasou, preparing tea](https://www.senchasou.co.jp/html/e_ireru_4) — warming utensils, finishing the surface and lifting the whisk.
 - [okeikoJapan, a side-by-side demonstration](https://okeikojapan-miyajima.com/%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E3%83%96%E3%83%AD%E3%82%B0/7481/) — an example of two practitioners preferring different amounts of foam. The guide describes one possible approach.
 
-The four utensil sketches and the overhead view of a tea bowl in the guide are original SVG drawings included under MIT. These links are for reading. Their text and illustrations remain with the respective owners and are outside this distribution. Chanoma is an independent interpretation for play. The gestures, timing and score are design choices.
+The four utensil sketches and the overhead view of a tea bowl in the guide are original SVG drawings included under MIT. These links are for reading. Their text and illustrations remain with the respective owners and are outside this distribution. Chanoyu is an independent interpretation for play. The gestures, timing and score are design choices.
 
 ## Development tools
 

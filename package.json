@@ -1,7 +1,10 @@
 {
   "name": "@yo4e/matcha-minigame",
-  "version": "1.1.1",
-  "description": "A quiet, embeddable Japanese matcha whisking game for the browser.",
+  "version": "1.1.2",
+  "displayName": "Chanoyu · 茶の湯",
+  "description": "Chanoyu (茶の湯) is a quiet, embeddable Japanese matcha whisking game for the browser.",
+  "homepage": "https://yo4e.github.io/Chanoyu-Minigame/",
+  "repository": "github:yo4e/Chanoyu-Minigame",
   "license": "MIT",
   "author": "yo4e",
   "private": true,
