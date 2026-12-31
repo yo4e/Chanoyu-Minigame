@@ -14,7 +14,7 @@ GAME = {
 }
 SOURCE = {
     "assets/teahouse.jpg", "src/style.css", "src/matcha.js", "src/sound.js",
-    "src/start.js", "src/tea.js", "src/view.js", "src/whisk.js",
+    "src/guide.js", "src/start.js", "src/tea.js", "src/view.js", "src/whisk.js",
     "build.mjs", "package.json", "package-lock.json", ".gitignore",
     "package_release.py", "test/game.test.mjs", "test/browser.mjs",
 }

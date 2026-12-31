@@ -1,18 +1,20 @@
 # Chanoma · 茶の間
 
-**Matcha Minigame 1.0.0** · [日本語](#日本語) · [MIT](LICENSE)
+**Matcha Minigame 1.1.0** · [日本語](#日本語) · [MIT](LICENSE)
 
-Whisk one bowl of matcha in about half a minute. A bamboo whisk bends with your hand, foam builds on the tea, and a final lift reveals your bowl. Play offline with a mouse or finger, or embed the game in another project. The game makes no network requests and stores no scores.
+Whisk one bowl of matcha in about half a minute. A bamboo whisk bends with your hand, foam builds on the tea, and a final lift reveals your bowl. Play offline with a mouse or finger, or embed the game in another project. Play and read the guide offline. The game stores no scores. Only the optional reference links open external websites.
 
-[**Play in English**](https://yo4e.github.io/Matcha-Minigame/?lang=en) · [**日本語で遊ぶ**](https://yo4e.github.io/Matcha-Minigame/) · [Downloads](https://github.com/yo4e/Matcha-Minigame/releases/tag/v1.0.0)
+[**Play in English**](https://yo4e.github.io/Matcha-Minigame/?lang=en) · [**日本語で遊ぶ**](https://yo4e.github.io/Matcha-Minigame/) · [Downloads](https://github.com/yo4e/Matcha-Minigame/releases/tag/v1.1.0)
 
 [![A bamboo whisk working up fine foam in a tea bowl · 茶筅で泡を立てる場面](https://yo4e.github.io/Matcha-Minigame/docs/whisk.jpg)](https://yo4e.github.io/Matcha-Minigame/?lang=en)
 
 ## Play
 
-Download [Matcha.html](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/Matcha.html), or extract [Matcha-Minigame-v1.0.0.zip](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/Matcha-Minigame-v1.0.0.zip) and open **index.html** in a recent browser. Both standalone files include the artwork and code. On phones that preview HTML without running it, serve the same file from a static website. Choose **English** in the top corner or append `?lang=en` to the URL. The speaker toggles sound. **?** pauses play and opens the guide.
+Download [Matcha.html](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/Matcha.html), or extract [Matcha-Minigame-v1.1.0.zip](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/Matcha-Minigame-v1.1.0.zip) and open **index.html** in a recent browser. Both standalone files include the artwork and code. On phones that preview HTML without running it, serve the same file from a static website. Choose **English** in the top corner or append `?lang=en` to the URL. The speaker toggles sound. **?** pauses play and opens the guide.
 
-In English, choose **Whisk matcha**. Press inside the bowl and drag. The first press starts the clock. You can keep the same grip throughout.
+**On a phone** turn it sideways for a wider view with the cues beside the bowl. Portrait works too. The game never locks orientation.
+
+Choose **Whisk matcha**. Press inside the bowl and drag. The first press starts the clock. You can keep the same grip throughout.
 
 | Phase | Gesture | Score |
 | --- | --- | --- |
@@ -23,11 +25,17 @@ In English, choose **Whisk matcha**. Press inside the bowl and drag. The first p
 
 The score measures timing, movement and simulated foam. Rapid or wide strokes make coarse bubbles. You can try the lift again before time runs out. Select the score to see its breakdown. **Another bowl** resets the game. **Exit** returns to the title.
 
+### From screen to tea bowl
+
+Open **?** at any time. Select **Make tea** for an illustrated guide to utensils, a one-bowl recipe and the final lift. Select **As a guest** to learn what to say, why the bowl is turned and how to return it. Scroll within each chapter to find sources. Close with × or Escape to resume. On a keyboard, use the arrow keys to change tabs. Hosts embedding in a sandboxed frame may need to allow pop-ups for external references.
+
+The home recipe uses [Ippodo’s 2 g of matcha, 60 mL of water and 80 °C](https://global.ippodo-tea.co.jp/blogs/tea-recipe/basic-usucha-matcha). [Urasenke's guide](https://www.urasenke.or.jp/textb/shiru/beginer/dekiru.html) describes a serving of about 1.8 g. Foam preferences and etiquette vary by school and occasion. See [sources](THIRD_PARTY.md) for the distinction between the home recipe and the guest example.
+
 Chanoma takes inspiration from [Urasenke's introduction to thin tea (usucha)](https://www.urasenke.or.jp/textb/shiru/beginer/dekiru.html). This independent game simplifies a few motions. Its score has no standing in tea practice. Neither a tea school nor Kokura Castle Garden has supervised or endorsed it.
 
 ## Embed
 
-[Try the iframe](https://yo4e.github.io/Matcha-Minigame/examples/iframe.html) · [Try the ES module](https://yo4e.github.io/Matcha-Minigame/examples/module.html) · [Download the npm package](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/yo4e-matcha-minigame-1.0.0.tgz)
+[Try the iframe](https://yo4e.github.io/Matcha-Minigame/examples/iframe.html) · [Try the ES module](https://yo4e.github.io/Matcha-Minigame/examples/module.html) · [Download the npm package](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/yo4e-matcha-minigame-1.1.0.tgz)
 
 For a self-contained frame, copy just `index.html` to your site. Give the frame a visible height. See [the iframe example](examples/iframe.html).
 
@@ -57,14 +65,14 @@ Use the [ES module example](examples/module.html) for callbacks and lifecycle co
 - Defaults are Japanese (`ja`) and sound enabled after interaction. `onLanguageChange(lang)` runs at setup and on language selection.
 - `game.start()` starts a fresh bowl and waits for the first press. `game.setLanguage("ja")` or `game.setLanguage("en")` preserves play. `game.exit()` returns an active session to the title and calls `onExit`. `game.destroy()` releases the DOM, animation, sound and listeners. Restore your host view in `onExit`.
 - The container also emits bubbling `matcha:result` (score in `event.detail`) and `matcha:exit` events in its own document. These events stay inside an iframe.
-- Bundlers can install the local archive with `npm install ./yo4e-matcha-minigame-1.0.0.tgz` and import `mount` from `@yo4e/matcha-minigame`. The archive is for local installation. Registry publishing is disabled.
+- Bundlers can install the local archive with `npm install ./yo4e-matcha-minigame-1.1.0.tgz` and import `mount` from `@yo4e/matcha-minigame`. The archive is for local installation. Registry publishing is disabled.
 - To port the interaction, import `createGame` from `./src/game.js` or the package subpath `/game`. Call `down(x,y,ms)`, `move(x,y,ms)`, `up(x,y,ms)` and `tick(ms)` with one monotonic clock in milliseconds. Normalize x and y by the tea surface's horizontal and vertical radii, with the origin at its center and positive y down. Read `state.phase`, `foam`, `coarse`, `evenness`, `rhythm`, `cue` and `result` from the instance's state. This module has no DOM or rendering dependency.
 
 ## Develop and test
 
 Serve either unzipped folder with `python3 -m http.server 8000 --bind 127.0.0.1`. Open [the game](http://127.0.0.1:8000/), [iframe](http://127.0.0.1:8000/examples/iframe.html) or [module](http://127.0.0.1:8000/examples/module.html). ES modules need HTTP in most browsers.
 
-Use [Matcha-Source-v1.0.0.zip](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/Matcha-Source-v1.0.0.zip) or a checkout for development. Use Node.js 22, npm, Python 3.9+ and Chrome for browser tests. Set `CHROME_PATH` for a custom Chrome executable. The first dependency installation needs npm registry access or a populated cache.
+Use [Matcha-Source-v1.1.0.zip](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/Matcha-Source-v1.1.0.zip) or a checkout for development. Use Node.js 22, npm, Python 3.9+ and Chrome for browser tests. Set `CHROME_PATH` for a custom Chrome executable. The first dependency installation needs npm registry access or a populated cache.
 
 ```sh
 npm ci
@@ -74,7 +82,7 @@ npm run test:browser
 npm run package
 ```
 
-Edit `src/` and `assets/`. The build replaces `index.html` and `dist/matcha.js`. Unit tests cover timing, gesture quality, foam and finishing. The headless browser suite exercises both embed examples and plays offline through the result using mouse and emulated touch. Screenshots and packages go into `artifacts/`.
+Edit `src/` and `assets/`. The build replaces `index.html` and `dist/matcha.js`. Unit tests cover timing, gesture quality, foam and finishing. The headless browser suite exercises both embed examples and plays offline through the result using mouse and emulated touch. To check a deployed site, set `MATCHA_SITE` to the game’s root URL and run `node test/browser.mjs`. The suite then visits the live game and both examples. Screenshots and packages go into `artifacts/`.
 
 Keep the [MIT notice](LICENSE) when redistributing. [Credits and references](THIRD_PARTY.md) cover the generated backdrop, original effects, source material and development tools.
 
@@ -82,13 +90,15 @@ Keep the [MIT notice](LICENSE) when redistributing. [Credits and references](THI
 
 ## 日本語
 
-**茶の間**は、マウスや指で一服の抹茶を点てる約30秒のミニゲームです。手の動きに合わせて茶筅の穂先がしなり、抹茶の表面に細かな泡が広がります。通信やスコアの保存は行いません。
+**茶の間**は、マウスや指で一服の抹茶を点てる約30秒のミニゲームです。手の動きに合わせて茶筅の穂先がしなり、抹茶の表面に細かな泡が広がります。ゲームと解説はオフラインでも使えます。スコアは保存しません。参考資料へのリンクは外部サイトを開きます。
 
 ### 遊び方
 
-[**ブラウザで遊ぶ**](https://yo4e.github.io/Matcha-Minigame/) · [組み込み用 ZIP](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/Matcha-Minigame-v1.0.0.zip) · [ソース一式](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/Matcha-Source-v1.0.0.zip) · [npm 用パッケージ](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/yo4e-matcha-minigame-1.0.0.tgz)
+[**ブラウザで遊ぶ**](https://yo4e.github.io/Matcha-Minigame/) · [組み込み用 ZIP](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/Matcha-Minigame-v1.1.0.zip) · [ソース一式](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/Matcha-Source-v1.1.0.zip) · [npm 用パッケージ](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/yo4e-matcha-minigame-1.1.0.tgz)
 
-[Matcha.html](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.0.0/Matcha.html) を保存してブラウザで開きます。配布用 ZIP は展開して **index.html** を開いてください。スマホのファイルプレビューで動かない場合は、同じ HTML を静的サイトで開けます。右上のボタンで言語と音を切り替えられます。「？」を開いている間は時間が止まります。
+[Matcha.html](https://github.com/yo4e/Matcha-Minigame/releases/download/v1.1.0/Matcha.html) を保存してブラウザで開きます。配布用 ZIP は展開して **index.html** を開いてください。スマホのファイルプレビューで動かない場合は、同じ HTML を静的サイトで開けます。右上のボタンで言語と音を切り替えられます。「？」を開いている間は時間が止まります。
+
+スマホを横にすると、茶碗の横に合図が並びます。縦のままでも遊べるので、画面の回転ロックを外す必要はありません。
 
 「抹茶を点てる」を選び、茶碗の中を押すと時計が動き出します。押したまま最後まで遊べます。
 
@@ -100,6 +110,12 @@ Keep the [MIT notice](LICENSE) when redistributing. [Credits and references](THI
 | 引き上げる・最長8秒 | 「の」の字を描いて中央で離すか、中央から短く上に払います。 | 15点 |
 
 大振りや急ぎすぎは大きな泡につながります。仕上げは制限時間内ならやり直せます。「結構なお手前で」と表示されたら、点数を押すと内訳を確認できます。「もう一服」で最初から、「退出」でタイトルに戻ります。
+
+### 「？」から実際の茶の湯へ
+
+「点て方」には、一服分の目安、道具の絵と役割、準備から茶筅を上げるまでの手順があります。「いただき方」では、挨拶、茶碗の正面を避ける理由と回す向き、飲み口の清め方、返し方を紹介します。各章の末尾に参考資料があります。× または Esc キーで閉じると再開します。
+
+家庭向けの分量は[一保堂茶舗の例](https://www.ippodo-tea.co.jp/blogs/tea-recipe/%E5%9F%BA%E6%9C%AC%E3%81%AE%E8%96%84%E8%8C%B6-%E6%8A%B9%E8%8C%B6)で、抹茶 2 g、湯 60 mL、湯温 80 ℃。裏千家の入門解説では抹茶は約 1.8 g です。泡の立て方や作法は流派・席により異なります。
 
 [裏千家の薄茶の解説](https://www.urasenke.or.jp/textb/shiru/beginer/dekiru.html)を参考に、動きの一部を簡略化した非公式のゲームです。流派や小倉城庭園による監修・公認は受けていません。点数はゲーム上の評価で、実際の茶道の技量を示すものではありません。
 

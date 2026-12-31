@@ -1,3 +1,4 @@
+import { chapter } from "./guide.js";
 import photo from "../assets/teahouse.jpg";
 import styles from "./style.css";
 import { layout, words } from "./view.js";
@@ -65,7 +66,7 @@ export function mount(container, { language = "ja", sound = true, onResult, onEx
 
   let game, tea, w, active = null, entered = false, screen = "home", disposed = false;
   let paused = false, pauseAt = 0, offset = 0, frameId, previous, end;
-  let grabX = 0, grabY = 0;
+  let grabX = 0, grabY = 0, heldX, heldY, sampledAt;
   let x, y, destX, destY, dx, dy, speed, previousPhase, previousCue, cueAt;
   const clock = () => (paused ? pauseAt : performance.now()) - offset;
   function send(name, detail) {
@@ -169,6 +170,12 @@ export function mount(container, { language = "ja", sound = true, onResult, onEx
     const dt = Math.min(80, Math.max(1, now - (previous ?? now - 16)));
     previous = now;
     const state = game.tick(now);
+    // Touchscreens send no moves while a finger rests. Keep the origin
+    // of a short lift current without inventing motion or extra beats.
+    if (active !== null && state.phase === "finish" && now - sampledAt >= 120) {
+      sampledAt = now;
+      game.move(heldX, heldY, now);
+    }
     if (state.result && end === null) {
       end = now; release();
       if (state.result.finish) audio.drop();
@@ -216,7 +223,8 @@ export function mount(container, { language = "ja", sound = true, onResult, onEx
     // The bamboo footprint stays inside the bowl even on very wide strokes.
     const radius = Math.max(1, Math.hypot(px,py) / .71);
     destX = px / radius; destY = py / radius;
-    game[method](px,py,clock());
+    heldX = px; heldY = py; sampledAt = clock();
+    game[method](px,py,sampledAt);
   }
   pad.onpointerdown = e => {
     if (paused || screen === "result" || end !== null || active !== null || !e.isPrimary || e.button !== 0) return;
@@ -257,23 +265,57 @@ export function mount(container, { language = "ja", sound = true, onResult, onEx
       schedule();
     }
   }
+  const tabs = [...root.querySelectorAll(".chapters button")];
+  const reader = $(".reader");
+  let page = "play";
+  function selectPage(key, focus = false) {
+    page = key;
+    const activeTab = tabs.find(tab => tab.dataset.page === page);
+    for (const tab of tabs) {
+      tab.setAttribute("aria-selected",String(tab === activeTab));
+      tab.tabIndex = tab === activeTab ? 0 : -1;
+    }
+    reader.setAttribute("role","tabpanel");
+    reader.setAttribute("aria-labelledby",activeTab.id);
+    $(".instructions").hidden = page !== "play";
+    $(".chapter").hidden = page === "play";
+    $(".chapter").innerHTML = page === "play" ? "" : chapter(language,page);
+    reader.scrollTop = 0;
+    if (focus) activeTab.focus({ preventScroll:true });
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => selectPage(tab.dataset.page);
+    tab.onkeydown = e => {
+      const next = { ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      selectPage(tabs[(next + tabs.length) % tabs.length].dataset.page, true);
+    };
+  });
+  $(".next").onclick = () => selectPage("brew",true);
   function dialogContents() {
     const details = modal.dataset.kind === "detail";
     $("dialog h2").textContent = details ? w.detail : w.help;
-    $(".instructions").hidden = details;
+    $(".chapters").hidden = details;
     $("dl").hidden = !details;
     if (details) {
+      $(".instructions").hidden = $(".chapter").hidden = true;
+      reader.removeAttribute("role");
+      reader.setAttribute("aria-labelledby","dialog-heading");
       const result = game.state.result;
       $("dl").innerHTML = ["mix","rhythm","foam","finish"].map((key,i) =>
         "<dt>" + w.parts[i] + "</dt><dd>" + result[key] + " / " + [15,35,35,15][i] + "</dd>").join("");
     } else {
       root.querySelectorAll(".instructions p").forEach((p,i) => { p.textContent = w.instructions[i]; });
+      selectPage(page);
     }
   }
   function show(kind) {
     modal.dataset.kind = kind;
+    page = "play";
     dialogContents();
     modal.showModal();
+    reader.scrollTop = 0;
     pause();
   }
   modal.onclose = pause;
