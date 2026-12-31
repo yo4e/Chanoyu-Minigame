@@ -52,6 +52,7 @@ async function checkHelp(page, press, photo, playing) {
   assert.ok(await dialog.locator(".close").evaluate(el => !el.closest(".reader")));
   const prose = lang === "ja" ? /[ぁ-ん]/u : /[a-z]{3,}\s+[a-z]{2,}/i;
 
+  let recipeCredit;
   // Return to the game tab between chapters. Leave the last one scrolled
   // to its sources when pressing Close.
   for (const tab of ["brew", "play", "guest"]) {
@@ -60,6 +61,21 @@ async function checkHelp(page, press, photo, playing) {
     await body.waitFor();
     const text = await body.innerText();
     assert.match(text, prose, lang + " " + tab);
+    if (tab === "brew") {
+      const source = body.locator('.sources a[href*="/blogs/tea-recipe/"]');
+      assert.equal(await source.count(), 1);
+      assert.equal(await source.getAttribute("hreflang"), lang);
+      const label = (await source.innerText()).split(lang === "ja" ? "「" : " · ")[0];
+      assert.ok(label.length > 1);
+      recipeCredit = label.toLowerCase();
+    }
+    // The credited publisher belongs only in the citation, including after switching tabs.
+    const outsideCitations = await dialog.evaluate(node => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll(".sources a").forEach(link => link.remove());
+      return copy.textContent.toLowerCase();
+    });
+    assert.ok(!outsideCitations.includes(recipeCredit), lang + " " + tab + " repeats a credit in the guide");
     if (tab !== "play") {
       const links = await body.locator("a").evaluateAll(nodes => nodes.map(a => ({
         href: a.href, target: a.target, rel: Array.from(a.relList)
@@ -71,7 +87,7 @@ async function checkHelp(page, press, photo, playing) {
         assert.ok(link.rel.includes("noopener") && link.rel.includes("noreferrer"), link.href);
       }
       if (tab === "brew") {
-        const recipe = text.normalize("NFKC").replace(/\s/g, "");
+        const recipe = (await body.locator(".amounts").innerText()).normalize("NFKC").replace(/\s/g, "");
         for (const quantity of [/2g/i, /60ml/i, /80(?:°c|度)/i]) assert.match(recipe, quantity);
       } else {
         assert.ok(links.some(link => new URL(link.href).pathname.endsWith("/nomu.html")));
@@ -86,6 +102,12 @@ async function checkHelp(page, press, photo, playing) {
     });
     assert.ok(!scroll.clipped && Math.abs(scroll.max - scroll.top) <= 1, JSON.stringify(scroll));
     if (scroll.max > 1) assert.match(scroll.overflow, /auto|scroll/);
+    if (tab === "brew") {
+      const source = body.locator('.sources a[href*="/blogs/tea-recipe/"]');
+      await source.scrollIntoViewIfNeeded();
+      await inView(page, 'dialog .sources a[href*="/blogs/tea-recipe/"]');
+      await photo("References-" + lang);
+    }
     await inView(page, "dialog .close");
   }
   if (playing) {
